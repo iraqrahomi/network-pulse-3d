@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080f1c">
+  <meta name="description" content="استكشف تصور شبكة الشركة في مشهد ثلاثي الأبعاد: أجهزة قابلة للضغط، مسارات ربط، ونبضات بيانات تعليمية لـ UDP وTCP وQUIC.">
+  <title>نبض الشبكة — استكشف الاتصال</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="نبض الشبكة، البداية">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 3 12 7v13l-12 7L4 23V10Zm0 0v13m12-6-12 6L4 10m12 6v14"/></svg></span>
+      <span>نبض الشبكة<small>NETWORK PULSE</small></span>
+    </a>
+    <div class="nav-context">شبكة الشركة <span>/</span> المختبر التفاعلي</div>
+    <button class="quiet" id="aboutBtn" aria-haspopup="dialog">عن المخطط <span aria-hidden="true">ⓘ</span></button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">NETWORK EXPLORER <span>3D</span></div><h1>شاهد كيف تتصل الشبكة.</h1><p>اضغط على جهاز، تتبّع مسارًا، واستكشف رحلة البيانات.</p></div>
+      <div class="intro-meta"><span class="simulation-label"><span class="tiny-orbit" aria-hidden="true"></span>محاكاة تعليمية</span><span class="subtle">تصوّر مقترح مستند إلى تقرير UDP</span></div>
+    </section>
+
+    <nav class="services" aria-label="تصفية حسب الخدمة">
+      <button data-service="all" class="service active" aria-pressed="true"><span aria-hidden="true">◈</span> الشبكة كاملة</button>
+      <button data-service="dns" class="service" aria-pressed="false"><span aria-hidden="true">◎</span> DNS</button>
+      <button data-service="voice" class="service" aria-pressed="false"><span aria-hidden="true">◖</span> المكالمات</button>
+      <button data-service="video" class="service" aria-pressed="false"><span aria-hidden="true">▣</span> الاجتماعات</button>
+      <button data-service="training" class="service" aria-pressed="false"><span aria-hidden="true">▤</span> التدريب</button>
+      <button data-service="web" class="service" aria-pressed="false"><span aria-hidden="true">⌘</span> الويب</button>
+      <button data-service="mail" class="service" aria-pressed="false"><span aria-hidden="true">✉</span> البريد</button>
+    </nav>
+
+    <div class="workspace">
+      <section class="scene-panel" aria-label="المخطط التفاعلي للشبكة" id="scenePanel">
+        <div class="scene-heading"><div><span class="scene-kicker">TOPOLOGY VIEW</span><h2 id="sceneTitle">نظرة على الشبكة</h2></div><span class="scene-status" id="sceneStatus">النبضات تعمل</span></div>
+        <div id="sceneWrap" class="scene-wrap">
+          <canvas id="networkCanvas" tabindex="0" aria-label="مخطط ثلاثي الأبعاد. استخدم السحب للتدوير أو مفاتيح الاتجاهات، وزري الجمع والطرح للتقريب. اختر الأجهزة من الأزرار الظاهرة أو قائمة الأجهزة أدناه."></canvas>
+          <div class="node-labels" id="nodeLabels" aria-label="أجهزة المخطط"></div>
+          <div class="scene-guide"><span aria-hidden="true">⤧</span> اسحب للتدوير <span>·</span> قرّب بعجلة الماوس أو بإصبعين</div>
+          <div class="view-controls" aria-label="أدوات العرض">
+            <button id="zoomIn" aria-label="تقريب المشهد" title="تقريب">+</button><button id="zoomOut" aria-label="إبعاد المشهد" title="إبعاد">−</button><span></span><button id="resetView" aria-label="إعادة زاوية العرض" title="إعادة العرض">⟲</button><button id="fullScreen" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+          </div>
+          <div class="loading" id="loading">جارٍ تجهيز المشهد…</div>
+        </div>
+        <div class="scene-bottom"><div class="legend"><span><i class="udp"></i>UDP</span><span><i class="tcp"></i>TCP</span><span><i class="quic"></i>QUIC</span></div><span class="layout-note">الربط وعدد الفروع للتوضيح</span></div>
+      </section>
+
+      <aside class="inspector" aria-labelledby="nodeTitle">
+        <div class="inspector-top"><span class="scene-kicker">DEVICE INSPECTOR</span><span class="selected-tag">الجهاز المحدد</span></div>
+        <div class="device-visual" id="deviceVisual" aria-hidden="true"></div>
+        <div class="device-heading"><span id="nodeCategory" class="eyebrow">بنية الشبكة</span><h2 id="nodeTitle">المبدّل الرئيسي</h2><span id="nodeEnglish" class="english-name" dir="ltr">CORE SWITCH</span></div>
+        <p class="device-description" id="nodeDescription"></p>
+        <dl class="device-facts"><div><dt>الدور</dt><dd id="nodeRole"></dd></div><div><dt>البروتوكول</dt><dd id="nodeProtocol" dir="ltr"></dd></div><div><dt>المنفذ</dt><dd id="nodePort" dir="ltr"></dd></div></dl>
+        <div class="scenario" id="scenario" hidden></div>
+        <div class="route-section"><h3>مسار الاتصال <small id="routeCaption">الروابط المباشرة</small></h3><div class="route" id="route"></div></div>
+        <div class="insight"><span class="insight-icon" aria-hidden="true">✧</span><div><strong id="insightTitle">افهم الرابط</strong><p id="insightText"></p></div></div>
+        <div class="inspector-foot"><span class="square-dot" aria-hidden="true"></span>اضغط على جهاز آخر لاستكشافه</div>
+      </aside>
+    </div>
+
+    <section class="playback" aria-label="التحكم بالمحاكاة">
+      <div class="playback-main"><button id="playPause" class="play-button" aria-label="إيقاف النبضات مؤقتًا"><span id="playIcon" aria-hidden="true">Ⅱ</span><span id="playLabel">إيقاف النبض</span></button><span class="divider"></span><label class="speed-label" for="speed">سرعة العرض</label><input id="speed" type="range" min="0.4" max="2" step="0.2" value="1" aria-label="سرعة حركة النبضات"><output id="speedOutput" for="speed" dir="ltr">1×</output></div>
+      <div class="playback-stats"><span><strong id="nodeCount">12</strong> جهازًا توضيحيًا</span><span><strong id="pulseCount">0</strong> نبضة مرئية الآن</span></div>
+    </section>
+
+    <details class="device-directory"><summary>قائمة الأجهزة <span>اختيار بديل دون استخدام المشهد</span></summary><div id="deviceList"></div></details>
+    <footer class="page-footer"><span>صُمّم لفهم الشبكات، اتصالًا باتصال.</span><span>محاكاة بصرية؛ ليست قياسات أو مراقبة لشبكة حقيقية.</span></footer>
+  </main>
+
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle"><form method="dialog"><button class="dialog-close" aria-label="إغلاق">×</button></form><span class="eyebrow">ABOUT THE MODEL</span><h2 id="aboutTitle">من التقرير إلى مشهد تفاعلي</h2><p>يعرض هذا الموقع تصورًا مقترحًا لشبكة الشركة الواردة في التكليف: DNS، المكالمات، الاجتماعات، التدريب، الويب والبريد. الأجهزة وعدد الفروع ومسارات الربط تمثيل تعليمي، وليست جردًا للشبكة الفعلية.</p><h3>كيف تستخدمه؟</h3><p>اسحب المشهد لتدويره، وقرّب بعجلة الماوس أو بإصبعين. اضغط على الأجهزة لعرض دورها. اختر خدمة لإبراز مسارها، وأوقف النبض أو غيّر سرعته للملاحظة.</p><h3>ماذا تمثل الألوان؟</h3><p>الأخضر المزرق لـUDP، والبنفسجي لـTCP، والذهبي لـQUIC. النبضات توضح الاتجاه ونوع النقل فقط، ولا تمثل سرعات فعلية. الارتباط الافتراضي بين المواقع لا يحدد نوع وصلة أو مزودًا بعينه.</p><p class="sources">مراجع البروتوكولات: <a href="https://www.rfc-editor.org/rfc/rfc8085.html" target="_blank" rel="noopener">UDP</a>، <a href="https://www.rfc-editor.org/rfc/rfc7766.html" target="_blank" rel="noopener">DNS وTCP</a>، <a href="https://www.rfc-editor.org/rfc/rfc9000.html" target="_blank" rel="noopener">QUIC</a>.</p></dialog>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
