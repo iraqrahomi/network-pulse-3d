@@ -2,6 +2,10 @@
 
 Arabic interactive 3D network teaching model based on the accompanying UDP network-service evaluation. All devices and links are an illustrative proposed topology; animated packets are a simulation, not telemetry.
 
+## Live demo
+
+[Open Network Pulse 3D](https://iraqrahomi.github.io/network-pulse-3d/dist/)
+
 ## Features
 
 - Perspective projection of world-space meshes, depth sorting, mouse and touch orbit, pinch and wheel zoom.
@@ -13,7 +17,24 @@ Arabic interactive 3D network teaching model based on the accompanying UDP netwo
 
 ## Run
 
-Serve `dist/` as a static directory. No package installation, build, external assets or API keys are required. The site does not probe, scan or connect to any network devices.
+No package installation, build, external assets or API keys are required. To run locally with Python 3, open a terminal in the repository root and start a local-only server:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:8000/dist/> in your browser. Stop the server with `Ctrl+C`.
+
+For static hosting, publish the contents of `dist/`. The site does not probe, scan or connect to any network devices.
+
+## Explore the model
+
+1. Select a service to highlight its route through the network.
+2. Click a device model or label to inspect its role and protocol examples; the device directory provides a keyboard-accessible alternative.
+3. Drag to orbit and use the wheel or pinch gesture to zoom. Use reset to restore the initial view.
+4. Pause playback to inspect a route, then resume to follow the simulated packets.
+
+The animations explain protocol behaviour; they do not measure live network activity.
 
 ## Validation
 
